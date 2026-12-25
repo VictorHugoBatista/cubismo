@@ -156,6 +156,20 @@ troca_pares_entre_si()
 	troca_alternada(a|b) permuta_quarto() troca_alternada(a|b)
 ```
 
+##### Ciclo de três alternado
+
+a: faz um ciclo de três peças horário entre o **esquerda 1 cima**, o **esquerda 6 frente** e o **direita 6 cima**.
+
+b: faz um ciclo de três peças horário (/!\ validar a direção quando eu voltar a ter um time machine inteiro /!\) entre o **direita 1 cima**, o **direita 6 frente** e o **esquerda 6 cima**.
+
+Ambas versões usam **esquerda 1 frente** e o **direita 1 frente** como pivôs.
+
+```
+ciclo_tres_alternado()
+	a: troca_alternada(a) gira-180g<pos:c> troca_alternada(a)
+	b: troca_alternada(b) gira-180g<pos:c> troca_alternada(b)
+```
+
 #### Troca avulsa entre estados dentro da paridade
 
 Troca entre os estados de dois quartos trocados entre si e duas peças 3 de quartos diferentes trocadas entre si. Algoritmo reversível.
