@@ -189,3 +189,27 @@ troca_avulsa()
 ## Paridade
 
 A paridade pode se manifestar de várias formas diferentes. A mais básica são duas peças trocadas entre si, lado a lado. Outra forma são duas peças n de dois quartos trocadas entre si. E provavelmente dois quartos inteiros trocados entre si, com todo o resto resolvido. O limite do conhecimento está aqui.
+
+## Diagrama de estados
+
+/!\ Validar se está correto em um cubo real /!\
+
+```mermaid
+graph LR
+	subgraph Paridade
+		pA[Duas peças 2 e 3 invertidas]
+    	pB[Duas peças 3 trocadas entre dois quartos]
+    	pC[Duas peças 2 trocadas entre dois quartos]
+    	pD[Padrão de alvo com dois quartos invertidos]
+    	pE[Cores separadas com dois quartos invertidos]
+    end
+    pB -->|Alternada em x do 2 e 3 dos dois quartos; Alternada troca os dois pares individualmente | pC
+    pD --- pE
+    
+    subgraph Sem paridade
+    	spA[Padrão alvo sem dois quartos invertidos]
+    	spB[Cores separadas e quartos ordenados - ESTADO RESOLVIDO]
+    end
+    spA --- spB
+```
+
