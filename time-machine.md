@@ -152,6 +152,8 @@ troca_direta(ori)
 	(ori:b): sobe-1-fd-ce<lado:d> puxa-1-cd-fe<lado:e>
 ```
 
+![Resultado da troca direta](time-machine-images/resultado-troca-direta.jpeg)
+
 #### Troca alternada
 
 Esse troca as posições **1 esquerda frente** com **1 direita frente**, além disso, troca a **posição 6 direita cima** com a **6 esquerda frente** ou espelhado. É possível esperar apenas um dos efeitos, não se importando inicialmente com o outro ou rodar os casos mais específicos abaixo.
@@ -164,6 +166,8 @@ troca_alternada(ori)
 	(ori:b): sobe-1-fd-ce<lado:d> gira-1p-hor<pos:f> puxa-1-cd-fe<lado:e>
 ```
 
+![Resultado da troca alternada](time-machine-images/resultado-troca-alternada.jpeg)
+
 ##### Casos de uso
 
 ###### Troca de dois pares em x
@@ -175,6 +179,8 @@ troca_pares_em_x()
 	troca_alternada(a) troca_alternada(b)
 ```
 
+![Resultado da troca alternada - em x](time-machine-images/resultado-troca-alternada-x.jpeg)
+
 ###### Troca de dois pares entre si
 
 Executa a troca alternada sobre dois pares para manter (2 `1EF <-> 1DF` sobre pares diferentes), anulando a troca diagonal (2 `6DC <-> 6EF & 6EC <-> 6DF` sobre os mesmos pares). **Não tem movimento espelhado, mas ambos `troca_alternada` devem ser iguais, sejam a ou b**.
@@ -183,6 +189,8 @@ Executa a troca alternada sobre dois pares para manter (2 `1EF <-> 1DF` sobre pa
 troca_pares_entre_si()
 	troca_alternada(a|b) permuta_quarto() troca_alternada(a|b)
 ```
+
+![Resultado da troca alternada - pares entre si](time-machine-images/resultado-troca-alternada-pares-entre-si.jpeg)
 
 ##### Ciclo de três alternado
 
