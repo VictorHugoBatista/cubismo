@@ -64,7 +64,7 @@ Ao terminar, simplesmente volte ao padrão de alvo! Existe uma sequencia que tro
 
 `gira-90g-hor<pos:c&f>`: gira cima e frente 90 graus horário
 
-`gira-1p-ant-<pos:f>`: gira n peças em uma posição, hor ou anti
+`gira-1p-anti-<pos:f>`: gira n peças em uma posição, hor ou anti
 
 ##### Trocas
 
@@ -108,6 +108,34 @@ alterna_padrao_alvo()
 	troca_metade() gira-90g-hor<pos:c&f> troca_metade()
 ```
 
+#### Troca dois quartos na frente e os quatro acima
+
+Usada para ordenar os quartos ao sair do estado de alvo, no fim da resolução. É capaz de encontrar casos de paridade de dois quartos trocados. Como pode ser visto abaixo, ele troca dois pares de quartos acima e um par abaixo.
+
+```
+12     34
+34     12
+-- --> --
+56     58
+78     76
+```
+
+```
+duas_frente_quatro_acima()
+	move-frente-cima<lado:d> gira-90g-anti<pos:c> move-cima-frente<lado:d> gira-90g-anti<pos:c> move-frente-cima<lado:d> gira-90g-hor<pos:c> move-cima-frente<lado:d> gira-90g-anti<pos:c> move-frente-cima<lado:d> gira-90g-anti<pos:c> move-cima-frente<lado:d>
+```
+
+##### Casos de uso
+
+###### Troca de dois pares de quartos
+
+É possível fazer a troca de dois pares, anulando os efeitos sobre a face de cima. Para isso, execute uma vez, faça um giro de 180 graus na frente e execute novamente.
+
+```
+troca_dois_pares_quartos()
+	duas_frente_quatro_acima() gira-180g<pos:f> duas_frente_quatro_acima()
+```
+
 ### Peças individuais
 
 Altera o número a nível das peças de números.
@@ -132,7 +160,7 @@ Esse troca as posições **1 esquerda frente** com **1 direita frente**, além d
 
 ```
 troca_alternada(ori)
-	(ori:a): sobe-1-fe-cd<lado:e> gira-1p-ant-<pos:f> puxa-1-ce-fd<lado:d>
+	(ori:a): sobe-1-fe-cd<lado:e> gira-1p-anti-<pos:f> puxa-1-ce-fd<lado:d>
 	(ori:b): sobe-1-fd-ce<lado:d> gira-1p-hor<pos:f> puxa-1-cd-fe<lado:e>
 ```
 
